@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қызық екен! — 8-сынып химия (Альбомды / ТВ)</title>
+  <style>
+    :root {
+      --bg-deep: #071324;
+      --bg-mid: #0e2442;
+      --panel: rgba(15, 36, 66, 0.92);
+      --panel-2: rgba(20, 48, 86, 0.95);
+      --border: rgba(125, 211, 252, 0.22);
+      --border-strong: rgba(250, 204, 21, 0.55);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #facc15;
+      --gold-2: #eab308;
+      --cyan: #38bdf8;
+      --emerald: #22c55e;
+      --rose: #ef4444;
+      --amber: #f59e0b;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 14pt;
+      line-height: 1.45;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 8%, rgba(250, 204, 21, 0.14), transparent 38%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #09182e 100%);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-sub {
+      font-size: 12.5pt;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--cyan);
+      background: rgba(30, 68, 120, 0.98);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn-gold {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #091526;
+      border-color: #fef08a;
+    }
+
+    button.btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fde047, #facc15);
+    }
+
+    button.btn-green {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #06180d;
+      border-color: #86efac;
+    }
+
+    button.btn-red {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+
+    button.btn-cyan {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(125, 211, 252, 0.6);
+      color: #e0f2fe;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 13pt;
+      color: var(--text);
+      background: rgba(7, 19, 36, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .rules-strip {
+      background: rgba(11, 28, 52, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      font-size: 12.5pt;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rules-strip strong {
+      color: var(--gold);
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .team-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .team-card.active-turn {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35), var(--shadow);
+    }
+
+    .team-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .team-name-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 14.5pt;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .team-name-btn:hover {
+      color: var(--gold);
+      transform: none;
+      background: transparent;
+    }
+
+    .turn-badge {
+      font-size: 11.5pt;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .team-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .team-score {
+      font-size: 22pt;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .team-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 4px 10px;
+      font-size: 12pt;
+      border-radius: 8px;
+    }
+
+    .lifeline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12pt;
+      color: var(--muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 8px;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .board-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cell-card {
+      background: linear-gradient(155deg, rgba(20, 49, 89, 0.96), rgba(11, 27, 50, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-height: 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+      position: relative;
+    }
+
+    .cell-card:hover:not(.opened) {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      background: linear-gradient(155deg, rgba(28, 66, 118, 0.98), rgba(14, 34, 63, 0.98));
+    }
+
+    .cell-card.opened {
+      background: rgba(8, 19, 36, 0.58);
+      border-color: rgba(148, 163, 184, 0.16);
+      opacity: 0.62;
+      cursor: default;
+    }
+
+    .cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12pt;
+      color: var(--muted);
+    }
+
+    .cell-num {
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .cell-title {
+      font-size: 15pt;
+      font-weight: 700;
+      color: var(--text);
+      margin: 8px 0 6px;
+      text-align: center;
+    }
+
+    .cell-points {
+      text-align: center;
+      font-size: 15.5pt;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .cell-card.opened .cell-points {
+      color: var(--muted);
+      font-size: 12.5pt;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 20, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #0f2544, #091629);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-tag {
+      font-size: 12.5pt;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .modal-title {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .timer-box {
+      background: rgba(7, 19, 36, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .timer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .timer-readout {
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .timer-readout.danger {
+      color: #f87171;
+    }
+
+    .timer-bar-track {
+      height: 10px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #facc15);
+      transition: width 0.1s linear;
+    }
+
+    .timer-bar-fill.danger {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+
+    .timer-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .question-text {
+      font-size: 15.5pt;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      background: rgba(7, 19, 36, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14pt;
+      font-weight: 700;
+      background: rgba(16, 40, 74, 0.92);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.22;
+      text-decoration: line-through;
+    }
+
+    .option-btn.correct-choice {
+      border-color: var(--emerald);
+      background: rgba(34, 197, 94, 0.24);
+      color: #dcfce7;
+    }
+
+    .option-btn.wrong-choice {
+      border-color: var(--rose);
+      background: rgba(239, 68, 68, 0.24);
+      color: #fee2e2;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5pt;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #dcfce7;
+    }
+
+    .feedback-box.err {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fee2e2;
+    }
+
+    .award-card {
+      text-align: center;
+      padding: 20px 16px;
+      background: rgba(7, 19, 36, 0.72);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .award-amount {
+      font-size: 26pt;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .rules-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5pt;
+      margin-bottom: 16px;
+    }
+
+    .rules-list h4 {
+      color: var(--gold);
+      font-size: 14.5pt;
+      margin-bottom: 4px;
+    }
+
+    .editor-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .editor-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .editor-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-label {
+      font-size: 12.5pt;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+  
+    /* TV Fullscreen & Orientation Rotation Support */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body.tv-fullscreen {
+      padding: 8px;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.2), transparent 44%),
+        radial-gradient(circle at 85% 8%, rgba(250, 204, 21, 0.16), transparent 40%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #071324 100%);
+    }
+
+    body.tv-fullscreen .app {
+      max-width: none;
+      width: 100%;
+      min-height: calc(100vh - 16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    body.tv-fullscreen .brand-title {
+      font-size: clamp(18pt, 2.4vw, 26pt);
+    }
+
+    body.tv-fullscreen .team-score {
+      font-size: clamp(20pt, 2.6vw, 28pt);
+    }
+
+    body.tv-fullscreen .board-grid {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      flex: 1;
+      align-content: stretch;
+    }
+
+    body.tv-fullscreen .cell-card {
+      min-height: 118px;
+      padding: 12px;
+    }
+
+    body.tv-fullscreen .cell-title {
+      font-size: clamp(12.5pt, 1.35vw, 16pt);
+    }
+
+    body.tv-fullscreen .cell-points {
+      font-size: clamp(13.5pt, 1.5vw, 17.5pt);
+    }
+
+    .app-stage {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    .app-stage.rotated-90 {
+      transform: rotate(90deg);
+      width: 100vh;
+      height: 100vw;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    .app-stage.rotated-270 {
+      transform: rotate(-90deg);
+      width: 100vh;
+      height: 100vw;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    .app-stage.rotated-180 {
+      transform: rotate(180deg);
+    }
+
+    .app-stage.rotated-90 .app,
+    .app-stage.rotated-270 .app {
+      max-width: none;
+      width: 100%;
+    }
+
+  
+    /* Landscape TV Mode */
+    body.landscape-tv {
+      padding: 6px 10px;
+      min-height: 100dvh;
+    }
+
+    body.landscape-tv .app-stage {
+      min-height: calc(100dvh - 12px);
+      align-items: stretch;
+    }
+
+    body.landscape-tv .app {
+      max-width: 100%;
+      width: 100%;
+      min-height: calc(100dvh - 12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    body.landscape-tv .topbar,
+    body.landscape-tv .rules-strip,
+    body.landscape-tv .scoreboard,
+    body.landscape-tv .board-grid {
+      margin-bottom: 0;
+    }
+
+    body.landscape-tv .topbar {
+      padding: 10px 16px;
+    }
+
+    body.landscape-tv .brand-title {
+      font-size: clamp(16pt, 2.2vw, 24pt);
+    }
+
+    body.landscape-tv .brand-sub {
+      font-size: clamp(10.5pt, 1.25vw, 13pt);
+    }
+
+    body.landscape-tv .rules-strip {
+      padding: 7px 14px;
+      font-size: clamp(10.5pt, 1.2vw, 13pt);
+    }
+
+    body.landscape-tv .scoreboard {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    body.landscape-tv .team-card {
+      padding: 10px 14px;
+      gap: 4px;
+    }
+
+    body.landscape-tv .team-score {
+      font-size: clamp(18pt, 2.4vw, 26pt);
+    }
+
+    body.landscape-tv .board-grid {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      flex: 1;
+      align-content: stretch;
+    }
+
+    body.landscape-tv .cell-card {
+      min-height: 0;
+      height: 100%;
+      padding: 12px;
+    }
+
+    body.landscape-tv .cell-title {
+      font-size: clamp(12pt, 1.3vw, 15.5pt);
+      margin: 6px 0;
+    }
+
+    body.landscape-tv .cell-points {
+      font-size: clamp(13pt, 1.45vw, 17pt);
+    }
+
+  
+    /* Clean Full-Bleed Landscape TV Polish */
+    body.landscape-tv .topbar {
+      padding: 8px 14px;
+      gap: 8px;
+    }
+    body.landscape-tv .controls-row button,
+    body.landscape-tv .controls-row select {
+      padding: 6px 10px;
+      font-size: 11.5pt;
+    }
+    body.landscape-tv .team-card {
+      padding: 8px 12px;
+    }
+    body.landscape-tv .team-name-btn {
+      font-size: 13pt;
+    }
+    body.landscape-tv .lifeline-row {
+      padding-top: 5px;
+      font-size: 11pt;
+    }
+    body.landscape-tv .cell-top {
+      font-size: 11pt;
+    }
+    body.landscape-tv .modal-box {
+      max-width: 920px;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="appStage" class="app-stage">
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">⚗️ ҚЫЗЫҚ ЕКЕН! — 8-СЫНЫП ХИМИЯ</div>
+        <div class="brand-sub">Интеллектуалды сынып викторинасы • 18 ұяшық • 2 немесе 3 команда</div>
+      </div>
+      <div class="controls-row">
+        <label for="teamCountSelect" style="font-size:12.5pt; color:var(--muted);">Команда саны:</label>
+        <select id="teamCountSelect" onchange="window.GameApp.changeTeamCount(this.value)">
+          <option value="2">2 команда</option>
+          <option value="3">3 команда</option>
+        </select>
+        <button class="btn-cyan" onclick="window.GameApp.openRulesModal()">📜 Ойын ережесі</button>
+        <button class="btn-gold" onclick="window.GameApp.openTeacherModal()">🛠️ Мұғалім режимі</button>
+        <button id="soundToggleBtn" onclick="window.GameApp.toggleSound()">🔊 Дыбыс: ҚОСУЛЫ</button>
+        <button class="btn-cyan" onclick="window.GameApp.rotateScreen(-90)" title="Солға 90° бұру">↶ Солға</button>
+        <button class="btn-cyan" onclick="window.GameApp.rotateScreen(90)" title="Оңға 90° бұру">↷ Оңға</button>
+        <button id="rotateResetBtn" onclick="window.GameApp.resetRotation()" title="Қалыпты бағыт">0°</button>
+        <button id="landscapeBtn" class="btn-green" onclick="window.GameApp.toggleLandscapeMode()">🖥️ Альбомды (ТВ)</button>
+        <button id="tvFullBtn" class="btn-gold" onclick="window.GameApp.toggleTvFullscreen()">📺 Толық экран</button>
+        <button class="btn-red" onclick="window.GameApp.resetAllGame()">↺ Жаңа ойын</button>
+      </div>
+    </header>
+
+    <div class="rules-strip">
+      <div>
+        <strong>Жүріс тәртібі:</strong> Команда ұяшық таңдайды → таймер қосылады → капитан жауап береді.
+      </div>
+      <div>
+        <strong>50/50 көмегі:</strong> Әр командаға 1 рет (қолданғанда баллдың жартысы есептеледі).
+      </div>
+    </div>
+
+    <section id="scoreboard" class="scoreboard"></section>
+
+    <main id="boardGrid" class="board-grid"></main>
+  </div>
+  </div>
+
+  <!-- Question / Secret Cell Modal -->
+  <div id="cellModal" class="modal-backdrop" onclick="window.GameApp.onBackdropClick(event, 'cellModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div id="cellModalTag" class="modal-tag"></div>
+          <div id="cellModalTitle" class="modal-title"></div>
+        </div>
+        <button class="mini-btn btn-red" onclick="window.GameApp.closeCellModal()">✕ Жабу</button>
+      </div>
+
+      <div id="mcqSection">
+        <div class="timer-box">
+          <div class="timer-top">
+            <span style="font-size:12.5pt; color:var(--muted);">⏱️ Ойлану уақыты:</span>
+            <span id="timerReadout" class="timer-readout">00:25 (25.0 с)</span>
+          </div>
+          <div class="timer-bar-track">
+            <div id="timerBarFill" class="timer-bar-fill"></div>
+          </div>
+          <div class="timer-btns">
+            <button id="timerPauseBtn" class="mini-btn btn-cyan" onclick="window.GameApp.toggleTimerPause()">⏸ Кідірту</button>
+            <button class="mini-btn" onclick="window.GameApp.resetTimer()">↺ Қайта қосу</button>
+            <button class="mini-btn" onclick="window.GameApp.addTimerSeconds(10)">+10 с</button>
+            <button id="fiftyFiftyBtn" class="mini-btn btn-gold" onclick="window.GameApp.useFiftyFifty()">🌓 50/50</button>
+          </div>
+        </div>
+
+        <div id="questionText" class="question-text"></div>
+        <div id="optionsGrid" class="options-grid"></div>
+        <div id="feedbackBox" class="feedback-box"></div>
+
+        <div id="stealBar" style="display:none; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.5);">
+          <div style="font-size:13pt; color:#fde68a; margin-bottom:8px;">
+            <strong>Қарсылас командаға мүмкіндік:</strong> Егер басқа топ дұрыс тапса, ұпайды қай командаға береміз?
+          </div>
+          <div id="stealButtons" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+      </div>
+
+      <div id="awardSection" style="display:none;">
+        <div class="award-card">
+          <div style="font-size:14pt; color:var(--cyan); font-weight:700;">АШЫЛҒАН ҰЯШЫҚ НӘТИЖЕСІ</div>
+          <div id="awardAmountText" class="award-amount">бонус +25</div>
+          <div id="awardNoteText" style="font-size:13.5pt; color:var(--muted);">
+            Ұпайды таңдалған немесе көрсетілген командаға қосуға болады.
+          </div>
+        </div>
+        <div class="editor-row-2" style="margin-bottom:14px;">
+          <div>
+            <label class="editor-label" for="awardTeamSelect">Қай командаға беріледі?</label>
+            <select id="awardTeamSelect" style="width:100%;"></select>
+          </div>
+          <div>
+            <label class="editor-label" for="awardCustomPoints">Берілетін балл (өзгертуге болады):</label>
+            <input id="awardCustomPoints" type="number" style="width:100%;" />
+          </div>
+        </div>
+        <div style="text-align:center; margin-bottom:14px;">
+          <button class="btn-green" onclick="window.GameApp.applyAwardPoints()">✓ Баллды есептеу және жабу</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div style="font-size:12.5pt; color:var(--muted);">
+          Белсенді команда: <strong id="modalActiveTeamLabel" style="color:var(--gold);">1-команда</strong>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button onclick="window.GameApp.markCellOpenedOnly()">Ұяшықты жабық/ашық күйде қалдыру</button>
+          <button class="btn-gold" onclick="window.GameApp.nextTurnAndClose()">Келесі жүріс →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="modal-backdrop" onclick="window.GameApp.onBackdropClick(event, 'rulesModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div class="modal-tag">8-СЫНЫП ХИМИЯСЫ</div>
+          <div class="modal-title">«Қызық екен!» ойынын өткізу ережесі</div>
+        </div>
+        <button class="mini-btn btn-red" onclick="window.GameApp.closeRulesModal()">✕ Жабу</button>
+      </div>
+
+      <div class="rules-list">
+        <div>
+          <h4>1. Командалар және дайындық</h4>
+          <p>• Сынып 2 немесе 3 командаға бөлінеді, әр топқа капитан сайланады.</p>
+          <p>• Есеп шығаруға және химиялық теңдеулерді теңестіруге шимай парақ пен қалам беріледі.</p>
+        </div>
+        <div>
+          <h4>2. Жүріс тәртібі</h4>
+          <p>• Команда 1-ден 18-ге дейінгі бос ұяшықты таңдайды.</p>
+          <p>• Сұрақ ашылғанда таймер автоматты түрде қосылады; капитан соңғы жауапты (A, B, C, D) атайды.</p>
+        </div>
+        <div>
+          <h4>3. Ұпай есептеу және «50/50» көмегі</h4>
+          <p>• Дұрыс жауапқа ұяшық балы беріледі; қате болса қарсылас топқа жауап беру мүмкіндігі берілуі мүмкін.</p>
+          <p>• «50/50» батырмасы 2 қате нұсқаны алып тастайды (қолданылған сұрақта баллдың жартысы есептеледі).</p>
+        </div>
+        <div>
+          <h4>4. Жеңімпазды анықтау</h4>
+          <p>• Ойын соңында ең көп балл жинаған команда жеңімпаз атанады. Балл тең болса — 1 блиц-сұрақ.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span></span>
+        <button class="btn-gold" onclick="window.GameApp.closeRulesModal()">Түсінікті</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Mode Modal -->
+  <div id="teacherModal" class="modal-backdrop" onclick="window.GameApp.onBackdropClick(event, 'teacherModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div class="modal-tag">БАПТАУ ЖӘНЕ ӨҢДЕУ</div>
+          <div class="modal-title">Мұғалім режимі</div>
+        </div>
+        <button class="mini-btn btn-red" onclick="window.GameApp.closeTeacherModal()">✕ Жабу</button>
+      </div>
+
+      <div class="editor-grid">
+        <div class="editor-row-2">
+          <div>
+            <label class="editor-label" for="editCellSelect">Ұяшықты таңдау (1–18):</label>
+            <select id="editCellSelect" style="width:100%;" onchange="window.GameApp.loadCellIntoEditor()"></select>
+          </div>
+          <div>
+            <label class="editor-label" for="editCellType">Ұяшық түрі:</label>
+            <select id="editCellType" style="width:100%;" onchange="window.GameApp.toggleEditorTypeFields()">
+              <option value="mcq">Сұрақ (MCQ)</option>
+              <option value="award_only">Марапат ұяшығы (award_only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="editor-row-2">
+          <div>
+            <label class="editor-label" for="editCellTitle">Тақтадағы атауы:</label>
+            <input id="editCellTitle" type="text" style="width:100%;" />
+          </div>
+          <div>
+            <label class="editor-label" for="editCellPoints">Балы:</label>
+            <input id="editCellPoints" type="number" style="width:100%;" />
+          </div>
+        </div>
+
+        <div id="mcqEditorFields">
+          <div class="editor-row-2" style="margin-bottom:10px;">
+            <div>
+              <label class="editor-label" for="editTimerSec">Таймер уақыты (секунд):</label>
+              <input id="editTimerSec" type="number" min="5" max="300" style="width:100%;" />
+            </div>
+            <div>
+              <label class="editor-label" for="editCorrectOpt">Дұрыс жауап:</label>
+              <select id="editCorrectOpt" style="width:100%;">
+                <option value="0">A</option>
+                <option value="1">B</option>
+                <option value="2">C</option>
+                <option value="3">D</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="editor-label" for="editQuestionText">Сұрақ мәтіні:</label>
+          <textarea id="editQuestionText" rows="2" style="width:100%; margin-bottom:10px;"></textarea>
+
+          <div class="editor-row-2" style="margin-bottom:10px;">
+            <div>
+              <label class="editor-label" for="editOpt0">A нұсқасы:</label>
+              <input id="editOpt0" type="text" style="width:100%;" />
+            </div>
+            <div>
+              <label class="editor-label" for="editOpt1">B нұсқасы:</label>
+              <input id="editOpt1" type="text" style="width:100%;" />
+            </div>
+            <div>
+              <label class="editor-label" for="editOpt2">C нұсқасы:</label>
+              <input id="editOpt2" type="text" style="width:100%;" />
+            </div>
+            <div>
+              <label class="editor-label" for="editOpt3">D нұсқасы:</label>
+              <input id="editOpt3" type="text" style="width:100%;" />
+            </div>
+          </div>
+
+          <label class="editor-label" for="editExplanation">Түсіндірме (жауаптан кейін көрінеді):</label>
+          <input id="editExplanation" type="text" style="width:100%;" />
+        </div>
+
+        <div id="awardEditorFields" style="display:none;">
+          <label class="editor-label" for="editAwardLabel">Ашылғанда көрсетілетін мәтін:</label>
+          <input id="editAwardLabel" type="text" style="width:100%;" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-red" onclick="window.GameApp.restoreDefaultQuestions()">↺ Бастапқы сұрақтарды қайтару</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-green" onclick="window.GameApp.saveEditedCell()">💾 Сақтау</button>
+          <button onclick="window.GameApp.closeTeacherModal()">Жабу</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kyzyk_eken_v18_tv_ready";
+
+      const DEFAULT_CELLS = [
+        {
+          id: 1,
+          title: "Тәжірибе зертханасы",
+          points: 20,
+          timerSec: 25,
+          type: "mcq",
+          question: "Периодтық жүйедегі бір период бойынша солдан оңға қарай реттік нөмір артқанда, атом радиусы қалай өзгереді?",
+          options: ["Артады", "Кемиді", "Өзгермейді", "Алдымен артып, кейін нөлге теңеседі"],
+          correctIndex: 1,
+          explanation: "Бір периодта ядро заряды артқан сайын электрондар ядроға күштірек тартылады, сондықтан атом радиусы кемиді."
+        },
+        {
+          id: 2,
+          title: "Химиялық формула",
+          points: 20,
+          timerSec: 25,
+          type: "mcq",
+          question: "Күкірт (VI) оксидінің дұрыс химиялық формуласын көрсетіңіз.",
+          options: ["SO₂", "SO₃", "H₂SO₄", "S₂O₃"],
+          correctIndex: 1,
+          explanation: "Оттегінің валенттілігі II, ал күкірттің валенттілігі VI болғандықтан, формуласы SO₃ болады."
+        },
+        {
+          id: 3,
+          title: "Ерітінді әлемі",
+          points: 30,
+          timerSec: 35,
+          type: "mcq",
+          question: "180 г суда 20 г NaCl ерітілді. Алынған ерітіндідегі еріген заттың массалық үлесі (ω) қанша?",
+          options: ["5%", "10%", "11,1%", "20%"],
+          correctIndex: 1,
+          explanation: "Ерітінді массасы = 180 + 20 = 200 г. ω(NaCl) = 20 / 200 × 100% = 10%."
+        },
+        {
+          id: 4,
+          title: "Атом құрылысы",
+          points: 20,
+          timerSec: 25,
+          type: "mcq",
+          question: "Магний атомының (Mg, реттік нөмірі 12) бейтарап атомында қанша электрон бар?",
+          options: ["6", "10", "12", "24"],
+          correctIndex: 2,
+          explanation: "Бейтарап атомдағы электрон саны реттік нөмірге (протон санына) тең — 12 электрон."
+        },
+        {
+          id: 5,
+          title: "Реакция теңдеуі",
+          points: 30,
+          timerSec: 35,
+          type: "mcq",
+          question: "Zn + HCl → ZnCl₂ + H₂↑ теңдеуін теңестіргенде, HCl алдына қандай коэффициент қойылады?",
+          options: ["1", "2", "3", "4"],
+          correctIndex: 1,
+          explanation: "Өнімде екі хлор атомы (ZnCl₂) және екі сутек атомы (H₂) түзіледі, сондықтан 2HCl жазылады."
+        },
+        {
+          id: 6,
+          title: "Металдар мен бейметалдар",
+          points: 20,
+          timerSec: 25,
+          type: "mcq",
+          question: "Қалыпты жағдайда сұйық күйде болатын бейметалл қайсысы?",
+          options: ["Сынап (Hg)", "Бром (Br₂)", "Йод (I₂)", "Фосфор (P)"],
+          correctIndex: 1,
+          explanation: "Бром (Br₂) — қалыпты жағдайда қызғылт-қоңыр түсті сұйық бейметалл (сынап — металл)."
+        },
+        {
+          id: 7,
+          title: "Зат мөлшері",
+          points: 30,
+          timerSec: 35,
+          type: "mcq",
+          question: "Қалыпты жағдайда (қ.ж.) 2 моль CO₂ газы қандай көлем алады?",
+          options: ["11,2 л", "22,4 л", "44,8 л", "67,2 л"],
+          correctIndex: 2,
+          explanation: "Қ.ж.-да 1 моль кез келген газ 22,4 л орын алады, демек 2 × 22,4 = 44,8 л."
+        },
+        {
+          id: 8,
+          title: "Табиғаттағы құбылыс",
+          points: 20,
+          timerSec: 25,
+          type: "mcq",
+          question: "Төмендегі құбылыстардың қайсысы химиялық реакцияға жатады?",
+          options: ["Мұздың еруі", "Темірдің тат басуы", "Судың буға айналуы", "Қанттың суда еруі"],
+          correctIndex: 1,
+          explanation: "Темір тат басқанда жаңа заттар (темір оксидтері мен гидроксидтері) түзіледі — бұл химиялық құбылыс."
+        },
+        {
+          id: 9,
+          title: "Салыстырмалы масса",
+          points: 30,
+          timerSec: 35,
+          type: "mcq",
+          question: "Кальций оксидінің (CaO) салыстырмалы молекулалық массасы Mr(CaO) неге тең? (Ar(Ca)=40, Ar(O)=16)",
+          options: ["24", "40", "56", "72"],
+          correctIndex: 2,
+          explanation: "Mr(CaO) = Ar(Ca) + Ar(O) = 40 + 16 = 56."
+        },
+        {
+          id: 10,
+          title: "Қышқылдар мен сілтілер",
+          points: 20,
+          timerSec: 25,
+          type: "mcq",
+          question: "Лакмус ерітіндісі қышқылдық ортада қандай түске боялады?",
+          options: ["Көк", "Қызыл", "Жасыл", "Түссіз"],
+          correctIndex: 1,
+          explanation: "Қышқылдық ортада лакмус индикаторы қызыл түске өзгереді."
+        },
+        {
+          id: 11,
+          title: "Газдар мен ауа",
+          points: 30,
+          timerSec: 35,
+          type: "mcq",
+          question: "Құрғақ ауаның құрамында көлемі жағынан ең көп кездесетін газ қайсысы?",
+          options: ["Оттек (O₂)", "Азот (N₂)", "Көмірқышқыл газы (CO₂)", "Аргон (Ar)"],
+          correctIndex: 1,
+          explanation: "Ауаның шамамен 78%-ы азоттан (N₂) және шамамен 21%-ы оттектен (O₂) тұрады."
+        },
+        {
+          id: 12,
+          title: "Агрегаттық күй",
+          points: 30,
+          timerSec: 40,
+          type: "mcq",
+          question: "Су мен спирт қоспасына батырылған қағазды тұтатқанда, қағаз жанып кетпей, тек жалын байқалады. Неліктен?",
+          options: [
+            "Спирт мүлде жанбайды",
+            "Бөлінген жылу судың булануына кетіп, қағазды қыздырмайды",
+            "Су қағазды темірге айналдырады",
+            "Жалын тек ауада жанбайды"
+          ],
+          correctIndex: 1,
+          explanation: "Спирт жанғанда бөлінетін жылудың едәуір бөлігі судың булануына жұмсалады, сондықтан қағаз тұтану температурасына жетпейді."
+        },
+        {
+          id: 13,
+          title: "Оксидтер тобы",
+          points: 40,
+          timerSec: 45,
+          type: "mcq",
+          question: "Қай қатарда тек негіздік оксидтер көрсетілген?",
+          options: ["CaO, MgO, Na₂O", "CO₂, SO₂, P₂O₅", "CaO, CO₂, CuO", "SO₃, N₂O₅, MgO"],
+          correctIndex: 0,
+          explanation: "CaO, MgO және Na₂O — металдардың (әсіресе I–II топ металдарының) негіздік оксидтері."
+        },
+        {
+          id: 14,
+          title: "Молярлық масса",
+          points: 40,
+          timerSec: 45,
+          type: "mcq",
+          question: "Күкірт қышқылының (H₂SO₄) молярлық массасы M(H₂SO₄) неге тең? (Ar(H)=1, Ar(S)=32, Ar(O)=16)",
+          options: ["49 г/моль", "82 г/моль", "98 г/моль", "114 г/моль"],
+          correctIndex: 2,
+          explanation: "M(H₂SO₄) = 2×1 + 32 + 4×16 = 2 + 32 + 64 = 98 г/моль."
+        },
+        {
+          id: 15,
+          title: "Реакция типтері",
+          points: 40,
+          timerSec: 45,
+          type: "mcq",
+          question: "2H₂O₂ → 2H₂O + O₂↑ реакциясы қандай типке жатады?",
+          options: ["Қосылу", "Айырылу", "Орынбасу", "Алмасу"],
+          correctIndex: 1,
+          explanation: "Бір күрделі заттан (сутек пероксидінен) екі жаңа зат түзілгендіктен, бұл — айырылу реакциясы."
+        },
+        {
+          id: 16,
+          title: "Катализ",
+          points: 25,
+          timerSec: 25,
+          type: "award_only",
+          awardLabel: "бонус +25",
+          awardNote: "Жасырын ұяшық ашылды! Командаға +25 бонус балл беріледі."
+        },
+        {
+          id: 17,
+          title: "Тұздар мен тұнбалар",
+          points: 50,
+          timerSec: 45,
+          type: "mcq",
+          question: "Күміс нитраты (AgNO₃) ерітіндісіне ас тұзы (NaCl) ерітіндісін қосқанда, қандай заттың ақ тұнбасы түзіледі?",
+          options: ["NaNO₃", "AgCl", "Ag₂O", "Na₂O"],
+          correctIndex: 1,
+          explanation: "AgNO₃ + NaCl → AgCl↓ + NaNO₃ реакциясында суда нашар еритін күміс хлоридінің (AgCl) ақ тұнбасы түзіледі."
+        },
+        {
+          id: 18,
+          title: "Супер-ұяшық",
+          points: 15,
+          timerSec: 25,
+          type: "award_only",
+          awardLabel: "+15 балл",
+          awardNote: "Жасырын ұяшық ашылды! Командаға +15 балл беріледі."
+        }
+      ];
+
+      function cloneDefaultState() {
+        return {
+          teamCount: 2,
+          activeTeamIndex: 0,
+          soundEnabled: true,
+          teams: [
+            { name: "1-команда", score: 0, usedFiftyFifty: false },
+            { name: "2-команда", score: 0, usedFiftyFifty: false },
+            { name: "3-команда", score: 0, usedFiftyFifty: false }
+          ],
+          openedIds: [],
+          cells: JSON.parse(JSON.stringify(DEFAULT_CELLS))
+        };
+      }
+
+      let state = loadState();
+      let currentRotationDeg = 0;
+      let isTvFullscreen = false;
+      let isLandscapeMode = true;
+      let currentCellId = null;
+      let currentFiftyFiftyUsedInModal = false;
+      let answeredInModal = false;
+      let timerInterval = null;
+      let remainingSeconds = 25;
+      let totalSeconds = 25;
+      let timerPaused = false;
+      let lastTickSec = null;
+      let audioCtx = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaultState();
+          const parsed = JSON.parse(raw);
+          const base = cloneDefaultState();
+          return {
+            teamCount: parsed.teamCount === 3 ? 3 : 2,
+            activeTeamIndex: Number.isInteger(parsed.activeTeamIndex) ? parsed.activeTeamIndex : 0,
+            soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
+            teams: Array.isArray(parsed.teams) && parsed.teams.length >= 2
+              ? parsed.teams.map((t, idx) => ({
+                  name: (t && t.name) || `${idx + 1}-команда`,
+                  score: Number(t && t.score) || 0,
+                  usedFiftyFifty: Boolean(t && t.usedFiftyFifty)
+                }))
+              : base.teams,
+            openedIds: Array.isArray(parsed.openedIds) ? parsed.openedIds.map(Number) : [],
+            cells: Array.isArray(parsed.cells) && parsed.cells.length === 18 ? parsed.cells : base.cells
+          };
+        } catch (e) {
+          return cloneDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getAudioCtx() {
+        if (!state.soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (e) {}
+      }
+
+      function soundClick() {
+        playTone(520, 0.07, "triangle", 0.06, 0);
+      }
+
+      function soundCorrect() {
+        playTone(523.25, 0.12, "triangle", 0.09, 0);
+        playTone(659.25, 0.12, "triangle", 0.09, 0.1);
+        playTone(783.99, 0.22, "triangle", 0.1, 0.2);
+      }
+
+      function soundWrong() {
+        playTone(260, 0.18, "sawtooth", 0.07, 0);
+        playTone(195, 0.25, "sawtooth", 0.07, 0.14);
+      }
+
+      function soundTick() {
+        playTone(880, 0.04, "sine", 0.045, 0);
+      }
+
+      function soundTimeout() {
+        playTone(392, 0.14, "square", 0.06, 0);
+        playTone(293.66, 0.24, "square", 0.06, 0.15);
+      }
+
+      function soundAward() {
+        playTone(587.33, 0.11, "sine", 0.09, 0);
+        playTone(783.99, 0.11, "sine", 0.09, 0.09);
+        playTone(1046.5, 0.25, "sine", 0.1, 0.18);
+      }
+
+      function formatTimerDisplay(secFloat) {
+        const clamped = Math.max(0, secFloat);
+        const whole = Math.ceil(clamped);
+        const mins = Math.floor(whole / 60);
+        const secs = whole % 60;
+        const mm = String(mins).padStart(2, "0");
+        const ss = String(secs).padStart(2, "0");
+        return `${mm}:${ss} (${clamped.toFixed(1)} с)`;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerUI() {
+        const readout = document.getElementById("timerReadout");
+        const bar = document.getElementById("timerBarFill");
+        const pauseBtn = document.getElementById("timerPauseBtn");
+        if (!readout || !bar) return;
+
+        readout.textContent = formatTimerDisplay(remainingSeconds);
+        const pct = totalSeconds > 0 ? Math.max(0, Math.min(100, (remainingSeconds / totalSeconds) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+
+        const isDanger = remainingSeconds <= 5;
+        readout.classList.toggle("danger", isDanger);
+        bar.classList.toggle("danger", isDanger);
+
+        if (pauseBtn) {
+          pauseBtn.textContent = timerPaused ? "▶ Жалғастыру" : "⏸ Кідірту";
+        }
+      }
+
+      function startTimer(seconds) {
+        stopTimer();
+        totalSeconds = Math.max(5, Number(seconds) || 25);
+        remainingSeconds = totalSeconds;
+        timerPaused = false;
+        lastTickSec = null;
+        updateTimerUI();
+
+        timerInterval = setInterval(() => {
+          if (timerPaused || answeredInModal) return;
+          remainingSeconds = Math.max(0, remainingSeconds - 0.1);
+          const ceilSec = Math.ceil(remainingSeconds);
+          if (ceilSec > 0 && ceilSec <= 5 && ceilSec !== lastTickSec) {
+            lastTickSec = ceilSec;
+            soundTick();
+          }
+          updateTimerUI();
+          if (remainingSeconds <= 0) {
+            stopTimer();
+            soundTimeout();
+            const fb = document.getElementById("feedbackBox");
+            if (fb && !answeredInModal) {
+              fb.className = "feedback-box show err";
+              fb.textContent = "⏱️ Уақыт аяқталды! Нұсқаны таңдауға немесе қарсылас командаға мүмкіндік беруге болады.";
+            }
+          }
+        }, 100);
+      }
+
+      function renderScoreboard() {
+        const container = document.getElementById("scoreboard");
+        if (!container) return;
+        container.innerHTML = "";
+
+        if (state.activeTeamIndex >= state.teamCount) {
+          state.activeTeamIndex = 0;
+        }
+
+        for (let i = 0; i < state.teamCount; i++) {
+          const team = state.teams[i];
+          const isTurn = i === state.activeTeamIndex;
+
+          const card = document.createElement("div");
+          card.className = `team-card${isTurn ? " active-turn" : ""}`;
+
+          const topRow = document.createElement("div");
+          topRow.className = "team-top";
+
+          const nameBtn = document.createElement("button");
+          nameBtn.className = "team-name-btn";
+          nameBtn.title = "Команда атын өзгерту";
+          nameBtn.textContent = `✏️ ${team.name}`;
+          nameBtn.onclick = () => renameTeam(i);
+
+          topRow.appendChild(nameBtn);
+
+          if (isTurn) {
+            const badge = document.createElement("span");
+            badge.className = "turn-badge";
+            badge.textContent = "Кезек";
+            topRow.appendChild(badge);
+          }
+
+          const scoreRow = document.createElement("div");
+          scoreRow.className = "team-score-row";
+
+          const scoreEl = document.createElement("div");
+          scoreEl.className = "team-score";
+          scoreEl.textContent = `${team.score} балл`;
+
+          const actionsEl = document.createElement("div");
+          actionsEl.className = "team-actions";
+
+          const minusBtn = document.createElement("button");
+          minusBtn.className = "mini-btn";
+          minusBtn.textContent = "-5";
+          minusBtn.onclick = () => adjustScore(i, -5);
+
+          const plusBtn = document.createElement("button");
+          plusBtn.className = "mini-btn";
+          plusBtn.textContent = "+5";
+          plusBtn.onclick = () => adjustScore(i, 5);
+
+          const turnBtn = document.createElement("button");
+          turnBtn.className = "mini-btn btn-cyan";
+          turnBtn.textContent = "Жүріс";
+          turnBtn.onclick = () => setActiveTeam(i);
+
+          actionsEl.appendChild(minusBtn);
+          actionsEl.appendChild(plusBtn);
+          actionsEl.appendChild(turnBtn);
+
+          scoreRow.appendChild(scoreEl);
+          scoreRow.appendChild(actionsEl);
+
+          const lifeRow = document.createElement("div");
+          lifeRow.className = "lifeline-row";
+
+          const lifeLabel = document.createElement("span");
+          lifeLabel.textContent = team.usedFiftyFifty ? "50/50: қолданылды" : "50/50: дайын";
+
+          const toggleLifeBtn = document.createElement("button");
+          toggleLifeBtn.className = "mini-btn";
+          toggleLifeBtn.textContent = team.usedFiftyFifty ? "Қалпына келтіру" : "Белгілеу";
+          toggleLifeBtn.onclick = () => {
+            soundClick();
+            team.usedFiftyFifty = !team.usedFiftyFifty;
+            saveState();
+            renderScoreboard();
+          };
+
+          lifeRow.appendChild(lifeLabel);
+          lifeRow.appendChild(toggleLifeBtn);
+
+          card.appendChild(topRow);
+          card.appendChild(scoreRow);
+          card.appendChild(lifeRow);
+          container.appendChild(card);
+        }
+
+        const soundBtn = document.getElementById("soundToggleBtn");
+        if (soundBtn) {
+          soundBtn.textContent = state.soundEnabled ? "🔊 Дыбыс: ҚОСУЛЫ" : "🔇 Дыбыс: ӨШІРУЛІ";
+        }
+        const teamSel = document.getElementById("teamCountSelect");
+        if (teamSel) {
+          teamSel.value = String(state.teamCount);
+        }
+      }
+
+      function renderBoard() {
+        const grid = document.getElementById("boardGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        state.cells.forEach((cell) => {
+          const isOpened = state.openedIds.includes(cell.id);
+          const card = document.createElement("div");
+          card.className = `cell-card${isOpened ? " opened" : ""}`;
+          card.onclick = () => openCell(cell.id);
+
+          const top = document.createElement("div");
+          top.className = "cell-top";
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "cell-num";
+          numSpan.textContent = `#${cell.id}`;
+
+          const statusSpan = document.createElement("span");
+          statusSpan.textContent = isOpened ? "Ашылды" : "Таңдау";
+
+          top.appendChild(numSpan);
+          top.appendChild(statusSpan);
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "cell-title";
+          titleEl.textContent = cell.title;
+
+          const ptsEl = document.createElement("div");
+          ptsEl.className = "cell-points";
+          ptsEl.textContent = isOpened ? "✓ Өтті" : `${cell.points} балл`;
+
+          card.appendChild(top);
+          card.appendChild(titleEl);
+          card.appendChild(ptsEl);
+          grid.appendChild(card);
+        });
+      }
+
+      function markOpened(cellId) {
+        if (!state.openedIds.includes(cellId)) {
+          state.openedIds.push(cellId);
+          saveState();
+        }
+      }
+
+      function openCell(cellId) {
+        const cell = state.cells.find((c) => c.id === cellId);
+        if (!cell) return;
+        soundClick();
+
+        currentCellId = cell.id;
+        currentFiftyFiftyUsedInModal = false;
+        answeredInModal = false;
+
+        const activeTeam = state.teams[state.activeTeamIndex] || state.teams[0];
+        const modal = document.getElementById("cellModal");
+        const tagEl = document.getElementById("cellModalTag");
+        const titleEl = document.getElementById("cellModalTitle");
+        const activeLabel = document.getElementById("modalActiveTeamLabel");
+        const mcqSec = document.getElementById("mcqSection");
+        const awardSec = document.getElementById("awardSection");
+        const fb = document.getElementById("feedbackBox");
+        const stealBar = document.getElementById("stealBar");
+
+        tagEl.textContent = `ҰЯШЫҚ #${cell.id} • ${cell.points} БАЛЛ`;
+        titleEl.textContent = cell.title;
+        if (activeLabel) activeLabel.textContent = activeTeam.name;
+        if (fb) {
+          fb.className = "feedback-box";
+          fb.textContent = "";
+        }
+        if (stealBar) stealBar.style.display = "none";
+
+        markOpened(cell.id);
+        renderBoard();
+
+        if (cell.type === "award_only") {
+          stopTimer();
+          mcqSec.style.display = "none";
+          awardSec.style.display = "block";
+          soundAward();
+
+          const amtEl = document.getElementById("awardAmountText");
+          const noteEl = document.getElementById("awardNoteText");
+          const teamSel = document.getElementById("awardTeamSelect");
+          const ptsInput = document.getElementById("awardCustomPoints");
+
+          if (amtEl) amtEl.textContent = cell.awardLabel || `+${cell.points} балл`;
+          if (noteEl) noteEl.textContent = cell.awardNote || "Командаға ұпай беріледі.";
+          if (ptsInput) ptsInput.value = String(cell.points);
+
+          if (teamSel) {
+            teamSel.innerHTML = "";
+            for (let i = 0; i < state.teamCount; i++) {
+              const opt = document.createElement("option");
+              opt.value = String(i);
+              opt.textContent = state.teams[i].name;
+              if (i === state.activeTeamIndex) opt.selected = true;
+              teamSel.appendChild(opt);
+            }
+          }
+        } else {
+          awardSec.style.display = "none";
+          mcqSec.style.display = "block";
+
+          const qText = document.getElementById("questionText");
+          const optsGrid = document.getElementById("optionsGrid");
+          const fiftyBtn = document.getElementById("fiftyFiftyBtn");
+
+          if (qText) qText.textContent = cell.question;
+          if (fiftyBtn) {
+            fiftyBtn.disabled = Boolean(activeTeam.usedFiftyFifty);
+          }
+
+          if (optsGrid) {
+            optsGrid.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+            (cell.options || []).forEach((optText, idx) => {
+              const btn = document.createElement("button");
+              btn.className = "option-btn";
+              btn.dataset.idx = String(idx);
+              btn.innerHTML = `<strong style="color:var(--gold);">${letters[idx]})</strong> <span>${optText}</span>`;
+              btn.onclick = () => handleAnswerChoice(idx);
+              optsGrid.appendChild(btn);
+            });
+          }
+
+          startTimer(cell.timerSec || 25);
+        }
+
+        modal.classList.add("open");
+      }
+
+      function applyViewportTransform() {
+        const stage = document.getElementById("appStage");
+        const rotBtn = document.getElementById("rotateResetBtn");
+        if (!stage) return;
+        const norm = ((currentRotationDeg % 360) + 360) % 360;
+        currentRotationDeg = norm;
+        stage.classList.remove("rotated-90", "rotated-180", "rotated-270");
+        if (norm === 90) stage.classList.add("rotated-90");
+        else if (norm === 180) stage.classList.add("rotated-180");
+        else if (norm === 270) stage.classList.add("rotated-270");
+        if (rotBtn) rotBtn.textContent = `${norm}°`;
+      }
+
+      function lockLandscapeOrientation() {
+        try {
+          if (screen && screen.orientation && typeof screen.orientation.lock === "function") {
+            screen.orientation.lock("landscape").catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function syncFullscreenUI() {
+        const activeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || isTvFullscreen);
+        document.body.classList.toggle("tv-fullscreen", activeFs);
+        document.body.classList.toggle("landscape-tv", isLandscapeMode || activeFs);
+        const fsBtn = document.getElementById("tvFullBtn");
+        if (fsBtn) {
+          fsBtn.textContent = activeFs ? "🗗 Кішірейту" : "📺 Толық экран";
+        }
+        const landBtn = document.getElementById("landscapeBtn");
+        if (landBtn) {
+          landBtn.textContent = (isLandscapeMode || activeFs) ? "🖥️ Альбомды: ҚОСУЛЫ" : "🖥️ Альбомды (ТВ)";
+        }
+        applyViewportTransform();
+      }
+
+      function handleAnswerChoice(chosenIdx) {
+        const cell = state.cells.find((c) => c.id === currentCellId);
+        if (!cell || cell.type === "award_only") return;
+
+        const btns = Array.from(document.querySelectorAll("#optionsGrid .option-btn"));
+        const fb = document.getElementById("feedbackBox");
+        const stealBar = document.getElementById("stealBar");
+        const stealButtons = document.getElementById("stealButtons");
+        const activeTeam = state.teams[state.activeTeamIndex];
+
+        const basePts = Number(cell.points) || 0;
+        const earnedPts = currentFiftyFiftyUsedInModal ? Math.round(basePts / 2) : basePts;
+
+        if (chosenIdx === cell.correctIndex) {
+          answeredInModal = true;
+          stopTimer();
+          soundCorrect();
+
+          btns.forEach((b) => {
+            const idx = Number(b.dataset.idx);
+            b.disabled = true;
+            if (idx === cell.correctIndex) b.classList.add("correct-choice");
+          });
+
+          activeTeam.score += earnedPts;
+          saveState();
+          renderScoreboard();
+
+          if (fb) {
+            fb.className = "feedback-box show ok";
+            fb.textContent = `✓ Дұрыс! ${activeTeam.name} +${earnedPts} балл алды. ${cell.explanation || ""}`;
+          }
+          if (stealBar) stealBar.style.display = "none";
+        } else {
+          soundWrong();
+          const chosenBtn = btns.find((b) => Number(b.dataset.idx) === chosenIdx);
+          if (chosenBtn) {
+            chosenBtn.disabled = true;
+            chosenBtn.classList.add("wrong-choice");
+          }
+
+          if (fb) {
+            fb.className = "feedback-box show err";
+            fb.textContent = `✕ Қате нұсқа. Қарсылас командаға мүмкіндік беруге болады (дұрыс жауап әзірге жасырын).`;
+          }
+
+          if (stealBar && stealButtons) {
+            stealButtons.innerHTML = "";
+            for (let i = 0; i < state.teamCount; i++) {
+              if (i === state.activeTeamIndex) continue;
+              const oppBtn = document.createElement("button");
+              oppBtn.className = "mini-btn btn-green";
+              oppBtn.textContent = `${state.teams[i].name} (+${earnedPts} балл)`;
+              oppBtn.onclick = () => {
+                answeredInModal = true;
+                stopTimer();
+                soundCorrect();
+                state.teams[i].score += earnedPts;
+                saveState();
+                renderScoreboard();
+                btns.forEach((b) => {
+                  b.disabled = true;
+                  if (Number(b.dataset.idx) === cell.correctIndex) {
+                    b.classList.add("correct-choice");
+                  }
+                });
+                fb.className = "feedback-box show ok";
+                fb.textContent = `✓ ${state.teams[i].name} дұрыс тауып, +${earnedPts} балл алды! ${cell.explanation || ""}`;
+                stealBar.style.display = "none";
+              };
+              stealButtons.appendChild(oppBtn);
+            }
+            stealBar.style.display = "block";
+          }
+        }
+      }
+
+      const GameApp = {
+        changeTeamCount(val) {
+          soundClick();
+          state.teamCount = Number(val) === 3 ? 3 : 2;
+          if (state.activeTeamIndex >= state.teamCount) {
+            state.activeTeamIndex = 0;
+          }
+          saveState();
+          renderScoreboard();
+        },
+        setActiveTeam(idx) {
+          soundClick();
+          state.activeTeamIndex = idx;
+          saveState();
+          renderScoreboard();
+        },
+        adjustScore(idx, delta) {
+          soundClick();
+          state.teams[idx].score += Number(delta) || 0;
+          saveState();
+          renderScoreboard();
+        },
+        renameTeam(idx) {
+          soundClick();
+          const current = state.teams[idx].name;
+          const next = prompt("Команданың жаңа атауын енгізіңіз:", current);
+          if (next && next.trim()) {
+            state.teams[idx].name = next.trim();
+            saveState();
+            renderScoreboard();
+          }
+        },
+        toggleSound() {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          renderScoreboard();
+          if (state.soundEnabled) soundClick();
+        },
+        resetAllGame() {
+          if (!confirm("Барлық ұпайлар мен ашылған ұяшықтар тазалансын ба?")) return;
+          const keptCells = state.cells;
+          state = cloneDefaultState();
+          state.cells = keptCells;
+          saveState();
+          renderScoreboard();
+          renderBoard();
+          soundClick();
+        },
+        openRulesModal() {
+          soundClick();
+          document.getElementById("rulesModal").classList.add("open");
+        },
+        closeRulesModal() {
+          soundClick();
+          document.getElementById("rulesModal").classList.remove("open");
+        },
+        openTeacherModal() {
+          soundClick();
+          const sel = document.getElementById("editCellSelect");
+          if (sel) {
+            sel.innerHTML = "";
+            state.cells.forEach((c) => {
+              const opt = document.createElement("option");
+              opt.value = String(c.id);
+              opt.textContent = `#${c.id} — ${c.title} (${c.points} балл)`;
+              sel.appendChild(opt);
+            });
+            sel.value = currentCellId ? String(currentCellId) : "1";
+          }
+          this.loadCellIntoEditor();
+          document.getElementById("teacherModal").classList.add("open");
+        },
+        closeTeacherModal() {
+          soundClick();
+          document.getElementById("teacherModal").classList.remove("open");
+        },
+        loadCellIntoEditor() {
+          const sel = document.getElementById("editCellSelect");
+          const id = Number(sel ? sel.value : 1);
+          const cell = state.cells.find((c) => c.id === id) || state.cells[0];
+          if (!cell) return;
+
+          document.getElementById("editCellType").value = cell.type || "mcq";
+          document.getElementById("editCellTitle").value = cell.title || "";
+          document.getElementById("editCellPoints").value = String(cell.points ?? 20);
+          document.getElementById("editTimerSec").value = String(cell.timerSec ?? 25);
+          document.getElementById("editQuestionText").value = cell.question || "";
+          document.getElementById("editOpt0").value = (cell.options && cell.options[0]) || "";
+          document.getElementById("editOpt1").value = (cell.options && cell.options[1]) || "";
+          document.getElementById("editOpt2").value = (cell.options && cell.options[2]) || "";
+          document.getElementById("editOpt3").value = (cell.options && cell.options[3]) || "";
+          document.getElementById("editCorrectOpt").value = String(cell.correctIndex ?? 0);
+          document.getElementById("editExplanation").value = cell.explanation || "";
+          document.getElementById("editAwardLabel").value = cell.awardLabel || `+${cell.points} балл`;
+          this.toggleEditorTypeFields();
+        },
+        toggleEditorTypeFields() {
+          const typeVal = document.getElementById("editCellType").value;
+          document.getElementById("mcqEditorFields").style.display = typeVal === "mcq" ? "block" : "none";
+          document.getElementById("awardEditorFields").style.display = typeVal === "award_only" ? "block" : "none";
+        },
+        saveEditedCell() {
+          const id = Number(document.getElementById("editCellSelect").value);
+          const idx = state.cells.findIndex((c) => c.id === id);
+          if (idx === -1) return;
+
+          const typeVal = document.getElementById("editCellType").value;
+          const titleVal = document.getElementById("editCellTitle").value.trim() || `Ұяшық #${id}`;
+          const ptsVal = Number(document.getElementById("editCellPoints").value) || 0;
+          const timerVal = Math.max(5, Number(document.getElementById("editTimerSec").value) || 25);
+
+          if (typeVal === "award_only") {
+            state.cells[idx] = {
+              id,
+              title: titleVal,
+              points: ptsVal,
+              timerSec: timerVal,
+              type: "award_only",
+              awardLabel: document.getElementById("editAwardLabel").value.trim() || `+${ptsVal} балл`,
+              awardNote: "Жасырын ұяшық ашылды! Командаға балл есептеледі."
+            };
+          } else {
+            state.cells[idx] = {
+              id,
+              title: titleVal,
+              points: ptsVal,
+              timerSec: timerVal,
+              type: "mcq",
+              question: document.getElementById("editQuestionText").value.trim(),
+              options: [
+                document.getElementById("editOpt0").value.trim(),
+                document.getElementById("editOpt1").value.trim(),
+                document.getElementById("editOpt2").value.trim(),
+                document.getElementById("editOpt3").value.trim()
+              ],
+              correctIndex: Number(document.getElementById("editCorrectOpt").value) || 0,
+              explanation: document.getElementById("editExplanation").value.trim()
+            };
+          }
+
+          saveState();
+          renderBoard();
+          soundCorrect();
+          alert(`#${id} ұяшық сәтті сақталды!`);
+        },
+        restoreDefaultQuestions() {
+          if (!confirm("Барлық сұрақтар бастапқы 8-сынып нұсқасына қайтарылсын ба?")) return;
+          state.cells = JSON.parse(JSON.stringify(DEFAULT_CELLS));
+          saveState();
+          renderBoard();
+          this.loadCellIntoEditor();
+          soundClick();
+        },
+        toggleTimerPause() {
+          soundClick();
+          timerPaused = !timerPaused;
+          updateTimerUI();
+        },
+        resetTimer() {
+          soundClick();
+          const cell = state.cells.find((c) => c.id === currentCellId);
+          startTimer(cell ? cell.timerSec : 25);
+        },
+        addTimerSeconds(sec) {
+          soundClick();
+          remainingSeconds += Number(sec) || 10;
+          totalSeconds = Math.max(totalSeconds, remainingSeconds);
+          updateTimerUI();
+        },
+        useFiftyFifty() {
+          const cell = state.cells.find((c) => c.id === currentCellId);
+          const activeTeam = state.teams[state.activeTeamIndex];
+          if (!cell || cell.type === "award_only" || !activeTeam || activeTeam.usedFiftyFifty || currentFiftyFiftyUsedInModal) {
+            return;
+          }
+
+          soundClick();
+          activeTeam.usedFiftyFifty = true;
+          currentFiftyFiftyUsedInModal = true;
+          saveState();
+          renderScoreboard();
+
+          document.getElementById("fiftyFiftyBtn").disabled = true;
+
+          const wrongIndices = [0, 1, 2, 3].filter((i) => i !== cell.correctIndex);
+          for (let i = wrongIndices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+          }
+          const toEliminate = wrongIndices.slice(0, 2);
+
+          document.querySelectorAll("#optionsGrid .option-btn").forEach((btn) => {
+            const idx = Number(btn.dataset.idx);
+            if (toEliminate.includes(idx)) {
+              btn.disabled = true;
+              btn.classList.add("eliminated");
+            }
+          });
+        },
+        applyAwardPoints() {
+          const teamSel = document.getElementById("awardTeamSelect");
+          const ptsInput = document.getElementById("awardCustomPoints");
+          const teamIdx = Number(teamSel ? teamSel.value : state.activeTeamIndex);
+          const pts = Number(ptsInput ? ptsInput.value : 0) || 0;
+
+          if (state.teams[teamIdx]) {
+            state.teams[teamIdx].score += pts;
+            saveState();
+            renderScoreboard();
+            soundCorrect();
+          }
+          this.nextTurnAndClose();
+        },
+        markCellOpenedOnly() {
+          soundClick();
+          stopTimer();
+          document.getElementById("cellModal").classList.remove("open");
+        },
+        nextTurnAndClose() {
+          soundClick();
+          stopTimer();
+          state.activeTeamIndex = (state.activeTeamIndex + 1) % state.teamCount;
+          saveState();
+          renderScoreboard();
+          document.getElementById("cellModal").classList.remove("open");
+        },
+        closeCellModal() {
+          soundClick();
+          stopTimer();
+          document.getElementById("cellModal").classList.remove("open");
+        },
+        rotateScreen(deltaDeg) {
+          soundClick();
+          currentRotationDeg = (currentRotationDeg + (Number(deltaDeg) || 90)) % 360;
+          applyViewportTransform();
+        },
+        resetRotation() {
+          soundClick();
+          currentRotationDeg = 0;
+          applyViewportTransform();
+        },
+        toggleLandscapeMode() {
+          soundClick();
+          isLandscapeMode = !isLandscapeMode;
+          if (isLandscapeMode) {
+            lockLandscapeOrientation();
+          }
+          syncFullscreenUI();
+        },
+        toggleTvFullscreen() {
+          soundClick();
+          const el = document.documentElement;
+          const currentlyFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (!currentlyFs && !isTvFullscreen) {
+            isTvFullscreen = true;
+            isLandscapeMode = true;
+            lockLandscapeOrientation();
+            syncFullscreenUI();
+            try {
+              if (el.requestFullscreen) {
+                el.requestFullscreen().then(() => lockLandscapeOrientation()).catch(() => {});
+              } else if (el.webkitRequestFullscreen) {
+                el.webkitRequestFullscreen();
+              }
+            } catch (e) {}
+          } else {
+            isTvFullscreen = false;
+            try {
+              if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+              } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+              }
+            } catch (e) {}
+            syncFullscreenUI();
+          }
+        },
+        onBackdropClick(event, modalId) {
+          if (event.target && event.target.id === modalId) {
+            if (modalId === "cellModal") stopTimer();
+            document.getElementById(modalId).classList.remove("open");
+          }
+        }
+      };
+
+      window.GameApp = GameApp;
+      document.addEventListener("fullscreenchange", syncFullscreenUI);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+      window.addEventListener("resize", applyViewportTransform);
+      lockLandscapeOrientation();
+      syncFullscreenUI();
+      renderScoreboard();
+      renderBoard();
+    })();
+  </script>
+</body>
+</html>
